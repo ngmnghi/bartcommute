@@ -13,25 +13,23 @@ bart_trip(
 )
 }
 \arguments{
-\item{orig}{Starting station abbreviation, as a single string.}
+\item{orig}{Starting station code, such as "MLBR".}
 
-\item{dest}{Destination station abbreviation.}
+\item{dest}{Destination station code.}
 
 \item{arrive_by}{Arrival deadline, such as "8:45am".}
 
 \item{date}{Travel date in month/day/year format.}
 
-\item{key}{BART API key. Defaults to BART's public key.
-If orig equals dest, no train is needed: time, fare, and transfers are zero.
-This assumes the rider stays outside the fare gates.}
+\item{key}{BART API key. Uses the public key by default.}
 }
 \value{
-A one-row tibble with orig and dest (strings), depart and arrive
-(Pacific date-times), minutes (trip length), fare (adult Clipper dollars),
-and transfers (number of train changes).
+One row with orig and dest (text), depart and arrive (Pacific
+date-times), minutes (travel time), fare (adult Clipper dollars), and
+transfers (number of train changes).
 }
 \description{
-Get a BART trip
+When orig equals dest, no train is needed. The rider stays outside the gates.
 }
 \examples{
 \dontrun{

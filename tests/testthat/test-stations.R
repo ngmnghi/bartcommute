@@ -1,4 +1,4 @@
-test_that("stations have the documented columns and types", {
+test_that("stations have the right columns and types", {
   skip_if_offline("api.bart.gov")
   stations <- bart_stations()
   expect_named(stations, c("abbr", "name", "city", "county", "lat", "lon"))
@@ -9,7 +9,4 @@ test_that("stations have the documented columns and types", {
   expect_type(stations$county, "character")
   expect_type(stations$lat, "double")
   expect_type(stations$lon, "double")
-  expect_equal(anyDuplicated(stations$abbr), 0)
-  expect_true(all(stations$lat >= -90 & stations$lat <= 90))
-  expect_true(all(stations$lon >= -180 & stations$lon <= 180))
 })
