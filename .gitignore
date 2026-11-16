@@ -9,3 +9,6 @@
 
 # API keys: never commit them
 .Renviron
+
+/.quarto/
+**/*.quarto_ipynb

@@ -1,6 +1,6 @@
 ---
-title: yourpackagename
-author: Your Name Here
+title: bartcommute
+author: Nghi Nguyen
 format: gfm
 output-file: README.md
 knitr:
@@ -8,78 +8,159 @@ knitr:
     fig.path: "man/figures/README-"
 ---
 
-<!--
-About this file
-
-This file renders to README.md, your repo's front page on GitHub. Render it
-with the Preview button (or `quarto render project.qmd`), then commit and
-push project.qmd, README.md, and man/figures/ (your plots). Change `title`
-to your package's name, and leave the rest of the YAML as it is.
-
-Fill in the five sections below as Part 5 of the assignment describes.
-Give each plot's chunk a `fig-cap`: it becomes the plot's alt text.
-
-The setup chunk loads your package with load_all(), so the README uses
-your latest code. Load your other packages there too.
-
-The README must render without the API: offline, and without a key. Your
-analysis uses the data set you stored in Part 3. For anything that calls
-the API, and for test() and check(), run it at the console, show the code
-with `eval: false`, and paste the output below it in a plain code block:
-
-    ```{r}
-    #| eval: false
-    your_function("input")
-    ```
-
-    ```
-    [the output you got at the console]
-    ```
-
-Never put an API key in this file. Comments like this one don't show up
-on GitHub.
--->
-
 ```{r}
 #| label: setup
 #| include: false
 devtools::load_all()
-# Load the other packages you use here.
+library(dplyr)
+library(ggplot2)
+library(sf)
 ```
 
 ## Overview
 
-[Your answer here.]
+`bartcommute` gets station information and planned trips from the [BART API](https://api.bart.gov/docs/overview/index.aspx). It compares stations for getting to a 9:00 am class at Berkeley and the cost of commuting five days a week.
 
 ## Installation
 
 ```{r}
 #| eval: false
-# Your code here.
+remotes::install_github("berkeley-stat133-projects/Project5-nghing")
 ```
+
+The repo is private, so installation requires access. The functions use BART's public key by default. No personal key is needed. The saved data can be used offline.
 
 ## Usage
 
-[Your answer here.]
+```{r}
+#| eval: false
+library(bartcommute)
+bart_stations()
+```
+
+```         
+# A tibble: 50 × 6
+   abbr  name                         city          county         lat   lon
+   <chr> <chr>                        <chr>         <chr>        <dbl> <dbl>
+ 1 12TH  12th St./Oakland City Center Oakland       alameda       37.8 -122.
+ 2 16TH  16th St./Mission             San Francisco sanfrancisco  37.8 -122.
+ 3 19TH  19th St./Oakland             Oakland       alameda       37.8 -122.
+ 4 24TH  24th St./Mission             San Francisco sanfrancisco  37.8 -122.
+ 5 ANTC  Antioch                      Antioch       Contra Costa  38.0 -122.
+ 6 ASHB  Ashby                        Berkeley      alameda       37.9 -122.
+ 7 BALB  Balboa Park                  San Francisco sanfrancisco  37.7 -122.
+ 8 BAYF  Bay Fair                     San Leandro   alameda       37.7 -122.
+ 9 BERY  Berryessa/North San Jose     San Jose      Santa Clara   37.4 -122.
+10 CAST  Castro Valley                Castro Valley alameda       37.7 -122.
+# ℹ 40 more rows
+```
 
 ```{r}
 #| eval: false
-# Your code here.
+bart_trip("MLBR")
+```
+
+```         
+# A tibble: 1 × 7
+  orig  dest  depart              arrive              minutes  fare transfers
+  <chr> <chr> <dttm>              <dttm>                <dbl> <dbl>     <int>
+1 MLBR  DBRK  2026-11-18 07:31:00 2026-11-18 08:31:00      60  6.95         0
+```
+
+The default trip arrives at Downtown Berkeley by 8:45 am on November 18, 2026. Times are Pacific time. The adult fare is the `clipper` row inside `fares`, not `@clipper`, which is the senior/disabled fare. The [BART trip planner](https://www.bart.gov/planner) also showed \$6.95 for the 7:31–8:31 am Millbrae trip when checked on November 13, 2026.
+
+```{r}
+head(commutes)
 ```
 
 ## Analysis
 
-[Your answer here.]
+Which stations could I live near and still make a 9:00 am class, and what would the commute cost each week?
+
+`commutes` was collected on November 13, 2026, for travel on November 18. The script in `data-raw/commutes.R` makes one station-list request and 49 trip requests. Downtown Berkeley gets a zero-trip row because no train is needed. The saved data is under 5 MB.
 
 ```{r}
-# Your code here.
+commutes <- commutes |>
+  mutate(weekly_cost = fare * 2 * 5)
 ```
+
+```{r}
+#| label: station-map
+#| fig-cap: "BART stations colored by scheduled minutes to Downtown Berkeley on November 18, 2026."
+stations_sf <- st_as_sf(commutes, coords = c("lon", "lat"), crs = 4326)
+
+ggplot(stations_sf) +
+  geom_sf(aes(color = minutes)) +
+  labs(color = "Minutes")
+```
+
+The map shows shorter trips near Berkeley and longer trips from the ends of the system. These 25 stations are within 30 minutes by BART, including Downtown Berkeley itself:
+
+```{r}
+commutes |>
+  filter(minutes <= 30) |>
+  arrange(minutes) |>
+  select(name, minutes, weekly_cost, transfers) |>
+  knitr::kable()
+```
+
+Weekly cost assumes ten one-way trips at the same adult fare, with no discounts, parking, or connecting bus costs.
+
+```{r}
+#| label: time-cost
+#| fig-cap: "Weekly adult Clipper cost versus scheduled travel time, colored by number of transfers."
+ggplot(commutes, aes(x = minutes, y = weekly_cost, color = factor(transfers))) +
+  geom_point() +
+  labs(x = "Commute time (minutes)", y = "Weekly cost ($)", color = "Transfers")
+```
+
+Longer trips usually cost more, but the airport stations stand out:
+
+```{r}
+commutes |>
+  filter(abbr %in% c("OAKL", "SFIA", "SHAY", "MLBR")) |>
+  select(name, minutes, weekly_cost, transfers) |>
+  knitr::kable()
+```
+
+Oakland Airport costs \$113.50 a week for a 38-minute trip, compared with \$51.50 from South Hayward for the same time. SFO costs \$126 a week for 55 minutes, while Millbrae costs \$69.50 for 60 minutes. [BART's fare explanation](https://www.bart.gov/guide/faq) says fares depend on distance and include airport surcharges, which explains why these stations cost more than their travel times suggest.
+
+All 49 other stations have a scheduled trip arriving by 8:45 am. Downtown Berkeley needs no BART ride. Assuming 15 minutes is enough to walk to class, all could work if I leave early enough. Based on the map and cost plot, I would choose Ashby, North Berkeley, or El Cerrito Plaza. Ashby and North Berkeley take 2 minutes, and El Cerrito Plaza takes 5 minutes. All three cost \$25.50 a week and need no transfers. These are scheduled trips for one day, so delays and the time needed to reach the starting station could change the actual commute.
 
 ## Testing
 
-[Your answer here.]
+Typical inputs:
+
+- Stations have the documented columns and types.
+- Trips have the documented columns and types.
+- Trips arrive on time with consistent minutes and positive fares.
+
+Edge cases:
+
+- Millbrae has no transfer and Dublin has a transfer.
+- Starting at the destination needs no train.
+
+Errors:
+
+- `orig` must be a single nonempty string.
+- An unknown station gives an error.
+
+The Downtown Berkeley test initially failed with `HTTP 400 Bad Request`. The fix returns one row with equal departure and arrival times, zero minutes, zero fare, and zero transfers when `orig` equals `dest`. This means staying outside the fare gates, not entering and exiting at the same station. The test now passes. API tests skip when offline.
 
 ```{r}
 #| eval: false
-# Your code here.
+devtools::test()
+```
+
+```         
+[ FAIL 0 | WARN 0 | SKIP 0 | PASS 40 ]
+```
+
+```{r}
+#| eval: false
+devtools::check()
+```
+
+```         
+0 errors ✔ | 0 warnings ✔ | 0 notes ✔
 ```
