@@ -8,13 +8,15 @@ API](https://api.bart.gov/docs/overview/index.aspx) to compare commutes
 to Berkeley. I wanted to see which stations would work for a 9:00 am
 class and how much five days of commuting would cost.
 
+[Read the illustrated analysis](https://ngmnghi.github.io/bartcommute/)
+
 ## Installation
 
 ``` r
-remotes::install_github("berkeley-stat133-projects/Project5-nghing")
+remotes::install_github("ngmnghi/bartcommute")
 ```
 
-You need access to this private repo to install it. The functions use
+The functions use
 BART’s public key, so no key setup is needed.
 
 ## Usage
@@ -212,3 +214,10 @@ devtools::check()
 ```
 
     0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+
+
+## Data credits
+
+Schedule and fare data come from the San Francisco Bay Area Rapid Transit District. The saved snapshot describes November 18, 2026. [BART Developer License Agreement](https://www.bart.gov/schedules/developers/developer-license-agreement)
+
+Course material adapted from [UC Berkeley STAT 133, Fall 2026](https://stat133.berkeley.edu/fall-2026/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

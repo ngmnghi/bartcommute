@@ -7,3 +7,5 @@
 ^\.Rproj\.user$
 ^\.positron$
 ^\.vscode$
+^index\.html$
+^\.nojekyll$

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BART commutes to Downtown Berkeley</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="bartcommute">bartcommute</h1>
+<p>Nghi Nguyen</p>
+<h2 id="overview">Overview</h2>
+<p>This package uses the <a
+href="https://api.bart.gov/docs/overview/index.aspx">BART API</a> to
+compare commutes to Berkeley. I wanted to see which stations would work
+for a 9:00 am class and how much five days of commuting would cost.</p>
+<p><a href="https://ngmnghi.github.io/bartcommute/">Read the illustrated
+analysis</a></p>
+<h2 id="installation">Installation</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;ngmnghi/bartcommute&quot;</span>)</span></code></pre></div>
+<p>The functions use BART’s public key, so no key setup is needed.</p>
+<h2 id="usage">Usage</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bartcommute)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bart_stations</span>()</span></code></pre></div>
+<pre><code># A tibble: 50 × 6
+   abbr  name                         city          county         lat   lon
+   &lt;chr&gt; &lt;chr&gt;                        &lt;chr&gt;         &lt;chr&gt;        &lt;dbl&gt; &lt;dbl&gt;
+ 1 12TH  12th St./Oakland City Center Oakland       alameda       37.8 -122.
+ 2 16TH  16th St./Mission             San Francisco sanfrancisco  37.8 -122.
+ 3 19TH  19th St./Oakland             Oakland       alameda       37.8 -122.
+ 4 24TH  24th St./Mission             San Francisco sanfrancisco  37.8 -122.
+ 5 ANTC  Antioch                      Antioch       Contra Costa  38.0 -122.
+ 6 ASHB  Ashby                        Berkeley      alameda       37.9 -122.
+ 7 BALB  Balboa Park                  San Francisco sanfrancisco  37.7 -122.
+ 8 BAYF  Bay Fair                     San Leandro   alameda       37.7 -122.
+ 9 BERY  Berryessa/North San Jose     San Jose      Santa Clara   37.4 -122.
+10 CAST  Castro Valley                Castro Valley alameda       37.7 -122.
+# ℹ 40 more rows</code></pre>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bart_trip</span>(<span class="st">&quot;MLBR&quot;</span>)</span></code></pre></div>
+<pre><code># A tibble: 1 × 7
+  orig  dest  depart              arrive              minutes  fare transfers
+  &lt;chr&gt; &lt;chr&gt; &lt;dttm&gt;              &lt;dttm&gt;                &lt;dbl&gt; &lt;dbl&gt;     &lt;int&gt;
+1 MLBR  DBRK  2026-11-18 07:31:00 2026-11-18 08:31:00      60  6.95         0</code></pre>
+<p>This example leaves Millbrae at 7:31 am and reaches Downtown Berkeley
+at 8:31 am. It takes 60 minutes, costs $6.95, and has no transfers. The
+times are Pacific time. The adult fare comes from the
+<code>clipper</code> row in <code>fares</code>; <code>@clipper</code> is
+the senior/disabled fare. The <a
+href="https://www.bart.gov/planner">BART trip planner</a> also showed
+$6.95 when checked on November 13, 2026.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(commutes)</span></code></pre></div>
+<pre><code># A tibble: 6 × 12
+  abbr  name                  city  county   lat   lon dest  depart             
+  &lt;chr&gt; &lt;chr&gt;                 &lt;chr&gt; &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;dttm&gt;             
+1 12TH  12th St./Oakland Cit… Oakl… alame…  37.8 -122. DBRK  2026-11-18 08:32:00
+2 16TH  16th St./Mission      San … sanfr…  37.8 -122. DBRK  2026-11-18 08:13:00
+3 19TH  19th St./Oakland      Oakl… alame…  37.8 -122. DBRK  2026-11-18 08:34:00
+4 24TH  24th St./Mission      San … sanfr…  37.8 -122. DBRK  2026-11-18 08:11:00
+5 ANTC  Antioch               Anti… Contr…  38.0 -122. DBRK  2026-11-18 07:27:00
+6 ASHB  Ashby                 Berk… alame…  37.9 -122. DBRK  2026-11-18 08:41:00
+# ℹ 4 more variables: arrive &lt;dttm&gt;, minutes &lt;dbl&gt;, fare &lt;dbl&gt;, transfers &lt;int&gt;</code></pre>
+<h2 id="analysis">Analysis</h2>
+<p>Which stations could I live near and still make a 9:00 am class, and
+what would the commute cost each week?</p>
+<p>The saved data covers all 50 stations for November 18, 2026, arriving
+by 8:45 am. This leaves 15 minutes to walk to class. It was collected on
+November 13 using one station-list request and 49 trip requests.
+Downtown Berkeley needs no request because no train is needed. The
+collection code is in <code>data-raw/commutes.R</code>. Saving the data
+lets this analysis run offline, and the file is under 5 MB.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>commutes <span class="ot">&lt;-</span> commutes <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">weekly_cost =</span> fare <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> <span class="dv">5</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>stations_sf <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(commutes, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">&quot;lon&quot;</span>, <span class="st">&quot;lat&quot;</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(stations_sf) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">color =</span> minutes)) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">&quot;Minutes&quot;</span>)</span></code></pre></div>
+<p><img src="man/figures/README-station-map-1.png"
+alt="BART stations colored by scheduled minutes to Downtown Berkeley on November 18, 2026." /></p>
+<p>Stations near Berkeley generally have shorter trips. These 25
+stations are within 30 minutes, including Downtown Berkeley:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>commutes <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(minutes <span class="sc">&lt;=</span> <span class="dv">30</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(minutes) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, minutes, weekly_cost, transfers) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">minutes</th>
+<th style="text-align: right;">weekly_cost</th>
+<th style="text-align: right;">transfers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Downtown Berkeley</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ashby</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">North Berkeley</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">El Cerrito Plaza</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MacArthur</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">19th St./Oakland</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">El Cerrito del Norte</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12th St./Oakland City Center</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rockridge</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Richmond</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lake Merritt</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">25.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">West Oakland</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">26.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Orinda</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">32.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fruitvale</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">30.0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coliseum</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">34.0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Embarcadero</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lafayette</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">41.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Montgomery St.</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Powell St.</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">San Leandro</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">40.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Civic Center/UN Plaza</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">53.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Walnut Creek</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">46.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">16th St./Mission</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">54.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bay Fair</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">44.0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pleasant Hill/Contra Costa Centre</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">48.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Weekly cost is the one-way fare times 2 trips a day times 5 days. It
+does not include discounts, parking, or buses.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(commutes, <span class="fu">aes</span>(<span class="at">x =</span> minutes, <span class="at">y =</span> weekly_cost, <span class="at">color =</span> <span class="fu">factor</span>(transfers))) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Commute time (minutes)&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Weekly cost ($)&quot;</span>, <span class="at">color =</span> <span class="st">&quot;Transfers&quot;</span>)</span></code></pre></div>
+<p><img src="man/figures/README-time-cost-1.png"
+alt="Weekly adult Clipper cost versus scheduled travel time, colored by number of transfers." /></p>
+<p>Longer trips usually cost more, but the airport stations stand
+out:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>commutes <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(abbr <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;OAKL&quot;</span>, <span class="st">&quot;SFIA&quot;</span>, <span class="st">&quot;SHAY&quot;</span>, <span class="st">&quot;MLBR&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(name, minutes, weekly_cost, transfers) <span class="sc">|&gt;</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">name</th>
+<th style="text-align: right;">minutes</th>
+<th style="text-align: right;">weekly_cost</th>
+<th style="text-align: right;">transfers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Millbrae</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oakland International Airport (OAK)</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">113.5</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">San Francisco International Airport
+(SFO)</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">126.0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">South Hayward</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">51.5</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Oakland Airport and SFO cost more than their travel times suggest.
+For example, Oakland Airport and South Hayward both take 38 minutes, but
+cost $113.50 and $51.50 a week. <a
+href="https://www.bart.gov/guide/faq">BART adds airport surcharges</a>,
+so time alone does not explain the fare.</p>
+<p>All stations have a scheduled option that works with the 8:45 am
+deadline, including no train ride from Downtown Berkeley. From the map
+and cost plot, I would pick Ashby, North Berkeley, or El Cerrito Plaza.
+They take 2, 2, and 5 minutes, all cost $25.50 a week, and need no
+transfers. These are scheduled times for one day. Delays, getting to the
+station, and walking to class could make the real commute longer.</p>
+<h2 id="testing">Testing</h2>
+<p>Typical inputs:</p>
+<ul>
+<li>Stations have the right columns and types.</li>
+<li>A Millbrae trip has the right columns, types, and times.</li>
+</ul>
+<p>Edge cases:</p>
+<ul>
+<li>Millbrae has no transfer and Dublin has a transfer.</li>
+<li>Downtown Berkeley needs no train.</li>
+</ul>
+<p>Errors:</p>
+<ul>
+<li><code>orig</code> must be one string.</li>
+<li>An unknown station gives an error.</li>
+</ul>
+<p>The Downtown Berkeley test first failed with <code>HTTP 400</code>.
+The fix returns zero minutes, fare, and transfers when the start and
+destination are the same. Departure and arrival are equal. This means no
+train ride and staying outside the fare gates. The test now passes. API
+tests skip when offline.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">test</span>()</span></code></pre></div>
+<pre><code>[ FAIL 0 | WARN 0 | SKIP 0 | PASS 30 ]</code></pre>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">check</span>()</span></code></pre></div>
+<pre><code>0 errors ✔ | 0 warnings ✔ | 0 notes ✔</code></pre>
+<h2 id="data-credits">Data credits</h2>
+<p>Schedule and fare data come from the San Francisco Bay Area Rapid
+Transit District. The saved snapshot describes November 18, 2026. <a
+href="https://www.bart.gov/schedules/developers/developer-license-agreement">BART
+Developer License Agreement</a></p>
+<p>Course material adapted from <a
+href="https://stat133.berkeley.edu/fall-2026/">UC Berkeley STAT 133,
+Fall 2026</a>, under <a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</body>
+</html>
